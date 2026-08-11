@@ -1,0 +1,1030 @@
+{
+  "strategy": "hybrid",
+  "golden_set_size": 58,
+  "retrieval_comparison": {
+    "dense": {
+      "overall": 0.9555555555555556,
+      "by_category": {
+        "ambiguous": 0.875,
+        "multi_doc": 1.0,
+        "outdated_trap": 0.8,
+        "simple_lookup": 1.0
+      }
+    },
+    "sparse": {
+      "overall": 0.9111111111111111,
+      "by_category": {
+        "ambiguous": 0.75,
+        "multi_doc": 1.0,
+        "outdated_trap": 1.0,
+        "simple_lookup": 0.9
+      }
+    },
+    "hybrid_no_rerank": {
+      "overall": 0.9555555555555556,
+      "by_category": {
+        "ambiguous": 0.75,
+        "multi_doc": 1.0,
+        "outdated_trap": 1.0,
+        "simple_lookup": 1.0
+      }
+    },
+    "hybrid_rerank": {
+      "overall": 0.9555555555555556,
+      "by_category": {
+        "ambiguous": 0.75,
+        "multi_doc": 1.0,
+        "outdated_trap": 1.0,
+        "simple_lookup": 1.0
+      }
+    }
+  },
+  "aggregate_metrics": {
+    "overall": {
+      "n": 58,
+      "retrieval_hit_rate": 0.9555555555555556,
+      "answer_correctness_rate": 0.8444444444444444,
+      "citation_support_rate": 0.7955026455026456,
+      "correct_refusal_rate": 1.0,
+      "false_refusal_rate": 0.08888888888888889,
+      "avg_confidence": 0.6248448275862069
+    },
+    "by_category": {
+      "ambiguous": {
+        "n": 8,
+        "retrieval_hit_rate": 0.75,
+        "answer_correctness_rate": 0.375,
+        "citation_support_rate": 0.4642857142857143,
+        "correct_refusal_rate": null,
+        "false_refusal_rate": 0.5,
+        "avg_confidence": 0.483125
+      },
+      "multi_doc": {
+        "n": 12,
+        "retrieval_hit_rate": 1.0,
+        "answer_correctness_rate": 0.9166666666666666,
+        "citation_support_rate": 0.798611111111111,
+        "correct_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "avg_confidence": 0.7855
+      },
+      "no_answer": {
+        "n": 13,
+        "retrieval_hit_rate": null,
+        "answer_correctness_rate": null,
+        "citation_support_rate": null,
+        "correct_refusal_rate": 1.0,
+        "false_refusal_rate": null,
+        "avg_confidence": 0.0
+      },
+      "outdated_trap": {
+        "n": 5,
+        "retrieval_hit_rate": 1.0,
+        "answer_correctness_rate": 0.8,
+        "citation_support_rate": 1.0,
+        "correct_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "avg_confidence": 0.9339999999999999
+      },
+      "simple_lookup": {
+        "n": 20,
+        "retrieval_hit_rate": 1.0,
+        "answer_correctness_rate": 1.0,
+        "citation_support_rate": 0.875,
+        "correct_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "avg_confidence": 0.914
+      }
+    }
+  },
+  "results": [
+    {
+      "question_id": "q001",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What plans does Nimbus offer and what does each include?"
+    },
+    {
+      "question_id": "q002",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What payment methods does Nimbus accept?"
+    },
+    {
+      "question_id": "q003",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.65,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.5,
+        "retrieval_score": 0.5,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.5,
+      "answer_correct": true,
+      "question": "Where can I find my past invoices?"
+    },
+    {
+      "question_id": "q004",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "How do I reset my password if I forgot it, and how long is the reset link valid?"
+    },
+    {
+      "question_id": "q005",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "If I delete my account, is it immediate or is there a grace period?"
+    },
+    {
+      "question_id": "q006",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What is the maximum file size I can upload on the Business plan?"
+    },
+    {
+      "question_id": "q007",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.65,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.5,
+        "retrieval_score": 0.5,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.5,
+      "answer_correct": true,
+      "question": "Does the Nimbus mobile app support offline access?"
+    },
+    {
+      "question_id": "q008",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What are the two API key scopes and what can each do?"
+    },
+    {
+      "question_id": "q009",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "How long does a team invite link stay valid before it expires?"
+    },
+    {
+      "question_id": "q010",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What command installs the Nimbus Python SDK?"
+    },
+    {
+      "question_id": "q011",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What HTTP header is used to authenticate API requests with an API key?"
+    },
+    {
+      "question_id": "q012",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "How long do OAuth access tokens and refresh tokens last?"
+    },
+    {
+      "question_id": "q013",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.7,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What happens when I delete a file through the API \u2014 is it gone immediately?"
+    },
+    {
+      "question_id": "q014",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What is the default and maximum page size when listing files through the API?"
+    },
+    {
+      "question_id": "q015",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What are the three visibility options when creating a share link?"
+    },
+    {
+      "question_id": "q016",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.57,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.9,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": true,
+      "question": "What error code is returned for an HTTP 429 response?"
+    },
+    {
+      "question_id": "q017",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.77,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.5,
+        "retrieval_score": 0.9,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.5,
+      "answer_correct": true,
+      "question": "How long are access and activity logs retained before being purged?"
+    },
+    {
+      "question_id": "q018",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.94,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.8,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "How is a refund paid out, and how long does it take?"
+    },
+    {
+      "question_id": "q019",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What are the possible causes of a 403 Forbidden error?"
+    },
+    {
+      "question_id": "q020",
+      "category": "simple_lookup",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What is the desktop sync client's single-file size limit?"
+    },
+    {
+      "question_id": "q021",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "If someone is removed from my team, are the API keys they created still valid?"
+    },
+    {
+      "question_id": "q022",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "If I delete my account, how long do I have to change my mind, and what ultimately happens to my files?"
+    },
+    {
+      "question_id": "q023",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.7,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "Does using the chunked upload endpoint let me exceed my plan's normal per-upload size limit?"
+    },
+    {
+      "question_id": "q024",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.77,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.5,
+        "retrieval_score": 0.9,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.5,
+      "answer_correct": true,
+      "question": "Is the desktop sync client's file size limit the same as the API's upload limit?"
+    },
+    {
+      "question_id": "q025",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.7,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "I'm getting 403 errors after being removed from a team \u2014 how do API key scopes factor into that?"
+    },
+    {
+      "question_id": "q026",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.863,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.75,
+        "retrieval_score": 0.875,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.75,
+      "answer_correct": true,
+      "question": "How does HMAC request signing relate to API key authentication, and which plan supports it?"
+    },
+    {
+      "question_id": "q027",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.8,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.5,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.5,
+      "answer_correct": false,
+      "question": "If I create a new webhook endpoint today, which payload format will it use, and when was that format introduced?"
+    },
+    {
+      "question_id": "q028",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.5,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.5,
+        "retrieval_score": 0.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.5,
+      "answer_correct": true,
+      "question": "How does the current Sharing API relate to the old share-links endpoint?"
+    },
+    {
+      "question_id": "q029",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.7,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "If a folder's sharing is restricted but I try to share one file inside it more broadly, does that work?"
+    },
+    {
+      "question_id": "q030",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.533,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.333,
+        "retrieval_score": 0.333,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.3333333333333333,
+      "answer_correct": true,
+      "question": "If an upload fails with a checksum mismatch and I retry with the same Idempotency-Key, could that create a conflict?"
+    },
+    {
+      "question_id": "q031",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.92,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.733,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "If I'm on the Free plan and go over my storage quota, will I be charged, and can that charge be refunded?"
+    },
+    {
+      "question_id": "q032",
+      "category": "multi_doc",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.94,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.8,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "If my uploads keep timing out, what SDK setting should I check, and how does the SDK handle large files by default?"
+    },
+    {
+      "question_id": "q033",
+      "category": "ambiguous",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.988,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.96,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "How do I fix an upload error?"
+    },
+    {
+      "question_id": "q034",
+      "category": "ambiguous",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": false,
+      "question": "Why isn't my integration working?"
+    },
+    {
+      "question_id": "q035",
+      "category": "ambiguous",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "How do I manage who has access to my files?"
+    },
+    {
+      "question_id": "q036",
+      "category": "ambiguous",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What happens when I remove someone from my team?"
+    },
+    {
+      "question_id": "q037",
+      "category": "ambiguous",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": false,
+      "question": "How do I get help with a billing problem?"
+    },
+    {
+      "question_id": "q038",
+      "category": "ambiguous",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.877,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.714,
+        "retrieval_score": 0.971,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 0.7142857142857143,
+      "answer_correct": false,
+      "question": "My API request is failing \u2014 what should I do?"
+    },
+    {
+      "question_id": "q039",
+      "category": "ambiguous",
+      "retrieval_hit": false,
+      "no_answer_expected": false,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": false,
+      "question": "How do I secure my account and API access?"
+    },
+    {
+      "question_id": "q040",
+      "category": "ambiguous",
+      "retrieval_hit": false,
+      "no_answer_expected": false,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": false,
+      "question": "How does versioning work for the Nimbus API?"
+    },
+    {
+      "question_id": "q041",
+      "category": "outdated_trap",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What is the API rate limit?"
+    },
+    {
+      "question_id": "q042",
+      "category": "outdated_trap",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.7,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "How many requests per minute can I make with a single API key?"
+    },
+    {
+      "question_id": "q043",
+      "category": "outdated_trap",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "I read that Nimbus only allows 100 requests per minute per API key \u2014 is that still accurate?"
+    },
+    {
+      "question_id": "q044",
+      "category": "outdated_trap",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 1.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 1.0,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": false,
+      "question": "Is the API rate limit the same across all Nimbus plans?"
+    },
+    {
+      "question_id": "q045",
+      "category": "outdated_trap",
+      "retrieval_hit": true,
+      "no_answer_expected": false,
+      "no_answer_actual": false,
+      "confidence": 0.97,
+      "confidence_breakdown": {
+        "citation_support_rate": 1.0,
+        "retrieval_score": 0.9,
+        "completeness": 1.0
+      },
+      "citation_support_rate": 1.0,
+      "answer_correct": true,
+      "question": "What status code do I get if I exceed the rate limit, and what is the current limit?"
+    },
+    {
+      "question_id": "q046",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Does Nimbus support single sign-on (SSO) with Okta or SAML?"
+    },
+    {
+      "question_id": "q047",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Does Nimbus offer two-factor authentication (2FA) for user accounts?"
+    },
+    {
+      "question_id": "q048",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Does the Nimbus mobile app support push notifications?"
+    },
+    {
+      "question_id": "q049",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Does Nimbus provide a signed Data Processing Agreement (DPA) for GDPR compliance?"
+    },
+    {
+      "question_id": "q050",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Can I self-host or deploy Nimbus on-premise?"
+    },
+    {
+      "question_id": "q051",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "What is Nimbus's uptime SLA guarantee?"
+    },
+    {
+      "question_id": "q052",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Is Nimbus SOC 2 or ISO 27001 certified?"
+    },
+    {
+      "question_id": "q053",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Can I export my files and their metadata as a CSV report?"
+    },
+    {
+      "question_id": "q054",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Does Nimbus support custom domains for shared links?"
+    },
+    {
+      "question_id": "q055",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Is there a native Slack or Zapier integration for Nimbus?"
+    },
+    {
+      "question_id": "q056",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Does Nimbus offer a GraphQL API in addition to the REST API?"
+    },
+    {
+      "question_id": "q057",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Can I restrict API access to specific IP addresses (IP allowlisting)?"
+    },
+    {
+      "question_id": "q058",
+      "category": "no_answer",
+      "retrieval_hit": false,
+      "no_answer_expected": true,
+      "no_answer_actual": true,
+      "confidence": 0.0,
+      "confidence_breakdown": {
+        "citation_support_rate": 0.0,
+        "retrieval_score": 0.0,
+        "completeness": 0.0
+      },
+      "citation_support_rate": 0.0,
+      "answer_correct": null,
+      "question": "Does the Nimbus web app support dark mode?"
+    }
+  ]
+}

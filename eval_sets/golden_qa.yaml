@@ -1,0 +1,411 @@
+# Golden Q&A evaluation set for the Support Knowledge Copilot.
+# categories: simple_lookup | multi_doc | ambiguous | outdated_trap | no_answer
+# expected_doc_ids reference the corpus doc_id (filename minus .md) under data/raw/.
+# For outdated_trap questions, expected_doc_ids are the CURRENT/correct source(s) —
+# retrieval "hitting" the outdated doc instead is exactly the failure mode being tested.
+
+- id: q001
+  category: simple_lookup
+  question: "What plans does Nimbus offer and what does each include?"
+  expected_doc_ids: ["faq-billing-general"]
+  expected_answer_summary: "Free (5GB, 1 member), Pro ($12/mo, 250GB, up to 5 members), Business ($49/mo, 2TB, unlimited members, priority support)."
+  expects_no_answer: false
+
+- id: q002
+  category: simple_lookup
+  question: "What payment methods does Nimbus accept?"
+  expected_doc_ids: ["faq-billing-general"]
+  expected_answer_summary: "Major credit cards (Visa, Mastercard, Amex); Business plan customers can also use ACH transfer or invoicing."
+  expects_no_answer: false
+
+- id: q003
+  category: simple_lookup
+  question: "Where can I find my past invoices?"
+  expected_doc_ids: ["faq-billing-general"]
+  expected_answer_summary: "Account Settings > Billing > Invoice History; also emailed each billing cycle."
+  expects_no_answer: false
+
+- id: q004
+  category: simple_lookup
+  question: "How do I reset my password if I forgot it, and how long is the reset link valid?"
+  expected_doc_ids: ["faq-account-management"]
+  expected_answer_summary: "Use the Forgot Password link on the login page; reset links expire after 1 hour."
+  expects_no_answer: false
+
+- id: q005
+  category: simple_lookup
+  question: "If I delete my account, is it immediate or is there a grace period?"
+  expected_doc_ids: ["faq-account-management"]
+  expected_answer_summary: "There is a 14-day grace period during which logging back in cancels the deletion; after that it is permanent."
+  expects_no_answer: false
+
+- id: q006
+  category: simple_lookup
+  question: "What is the maximum file size I can upload on the Business plan?"
+  expected_doc_ids: ["faq-general-usage"]
+  expected_answer_summary: "50 GB per upload on the Business plan."
+  expects_no_answer: false
+
+- id: q007
+  category: simple_lookup
+  question: "Does the Nimbus mobile app support offline access?"
+  expected_doc_ids: ["faq-general-usage"]
+  expected_answer_summary: "No — offline access is only supported by the desktop sync client, not the mobile app."
+  expects_no_answer: false
+
+- id: q008
+  category: simple_lookup
+  question: "What are the two API key scopes and what can each do?"
+  expected_doc_ids: ["onboarding-api-key-setup"]
+  expected_answer_summary: "read-only (list/download only) and read-write (full access within the key's workspace scope)."
+  expects_no_answer: false
+
+- id: q009
+  category: simple_lookup
+  question: "How long does a team invite link stay valid before it expires?"
+  expected_doc_ids: ["onboarding-getting-started"]
+  expected_answer_summary: "7 days."
+  expects_no_answer: false
+
+- id: q010
+  category: simple_lookup
+  question: "What command installs the Nimbus Python SDK?"
+  expected_doc_ids: ["onboarding-sdk-quickstart"]
+  expected_answer_summary: "pip install nimbus-sdk"
+  expects_no_answer: false
+
+- id: q011
+  category: simple_lookup
+  question: "What HTTP header is used to authenticate API requests with an API key?"
+  expected_doc_ids: ["api-authentication"]
+  expected_answer_summary: "Authorization: Bearer <api_key>"
+  expects_no_answer: false
+
+- id: q012
+  category: simple_lookup
+  question: "How long do OAuth access tokens and refresh tokens last?"
+  expected_doc_ids: ["api-authentication"]
+  expected_answer_summary: "Access tokens expire after 1 hour; refresh tokens expire after 90 days of inactivity."
+  expects_no_answer: false
+
+- id: q013
+  category: simple_lookup
+  question: "What happens when I delete a file through the API — is it gone immediately?"
+  expected_doc_ids: ["api-endpoints-files"]
+  expected_answer_summary: "No — it is soft-deleted into the workspace trash for 30 days before permanent removal."
+  expects_no_answer: false
+
+- id: q014
+  category: simple_lookup
+  question: "What is the default and maximum page size when listing files through the API?"
+  expected_doc_ids: ["api-endpoints-files"]
+  expected_answer_summary: "100 results per page by default, up to a maximum of 500."
+  expects_no_answer: false
+
+- id: q015
+  category: simple_lookup
+  question: "What are the three visibility options when creating a share link?"
+  expected_doc_ids: ["api-endpoints-sharing"]
+  expected_answer_summary: "public, team, and restricted."
+  expects_no_answer: false
+
+- id: q016
+  category: simple_lookup
+  question: "What error code is returned for an HTTP 429 response?"
+  expected_doc_ids: ["api-error-codes"]
+  expected_answer_summary: "rate_limited"
+  expects_no_answer: false
+
+- id: q017
+  category: simple_lookup
+  question: "How long are access and activity logs retained before being purged?"
+  expected_doc_ids: ["policy-data-retention"]
+  expected_answer_summary: "12 months."
+  expects_no_answer: false
+
+- id: q018
+  category: simple_lookup
+  question: "How is a refund paid out, and how long does it take?"
+  expected_doc_ids: ["policy-refunds"]
+  expected_answer_summary: "Refunded to the original payment method, processed within 5-10 business days."
+  expects_no_answer: false
+
+- id: q019
+  category: simple_lookup
+  question: "What are the possible causes of a 403 Forbidden error?"
+  expected_doc_ids: ["troubleshooting-auth-errors"]
+  expected_answer_summary: "The API key belongs to a removed team member, the key is read-only but used for a write request, or the resource belongs to a different team than the key was issued under."
+  expects_no_answer: false
+
+- id: q020
+  category: simple_lookup
+  question: "What is the desktop sync client's single-file size limit?"
+  expected_doc_ids: ["troubleshooting-sync-issues"]
+  expected_answer_summary: "20 GB per file, separate from the API's upload limit."
+  expects_no_answer: false
+
+- id: q021
+  category: multi_doc
+  question: "If someone is removed from my team, are the API keys they created still valid?"
+  expected_doc_ids: ["faq-account-management", "onboarding-api-key-setup"]
+  expected_answer_summary: "No — removing a team member immediately revokes their access, and deactivating a team member also deactivates any API keys they generated."
+  expects_no_answer: false
+
+- id: q022
+  category: multi_doc
+  question: "If I delete my account, how long do I have to change my mind, and what ultimately happens to my files?"
+  expected_doc_ids: ["faq-account-management", "policy-data-retention"]
+  expected_answer_summary: "There's a 14-day grace period before the account is permanently deleted; files are recoverable from trash for 30 days after deletion, then purged (backups may retain them slightly longer for disaster recovery only)."
+  expects_no_answer: false
+
+- id: q023
+  category: multi_doc
+  question: "Does using the chunked upload endpoint let me exceed my plan's normal per-upload size limit?"
+  expected_doc_ids: ["api-endpoints-files", "faq-general-usage"]
+  expected_answer_summary: "No — chunked upload lets you upload large files in pieces, but it does not raise the plan's underlying 5GB/50GB per-upload size limit."
+  expects_no_answer: false
+
+- id: q024
+  category: multi_doc
+  question: "Is the desktop sync client's file size limit the same as the API's upload limit?"
+  expected_doc_ids: ["troubleshooting-sync-issues", "faq-general-usage"]
+  expected_answer_summary: "No — the sync client caps individual files at 20GB, which is separate from the API/plan upload limits of 5GB (Free/Pro) or 50GB (Business)."
+  expects_no_answer: false
+
+- id: q025
+  category: multi_doc
+  question: "I'm getting 403 errors after being removed from a team — how do API key scopes factor into that?"
+  expected_doc_ids: ["troubleshooting-auth-errors", "onboarding-api-key-setup"]
+  expected_answer_summary: "Removing a team member deactivates the API keys they generated, which is one of the documented causes of a 403; scopes (read-only vs read-write) are a separate, additional cause of 403s if mismatched with the request type."
+  expects_no_answer: false
+
+- id: q026
+  category: multi_doc
+  question: "How does HMAC request signing relate to API key authentication, and which plan supports it?"
+  expected_doc_ids: ["api-authentication", "release-notes-v3-2"]
+  expected_answer_summary: "HMAC-SHA256 request signing is an additional, optional layer on top of API key authentication, available only to Business plan workspaces, introduced in release v3.2."
+  expects_no_answer: false
+
+- id: q027
+  category: multi_doc
+  question: "If I create a new webhook endpoint today, which payload format will it use, and when was that format introduced?"
+  expected_doc_ids: ["troubleshooting-sync-issues", "release-notes-v3-1"]
+  expected_answer_summary: "New webhook endpoints default to payload format v2, introduced in release v3.1."
+  expects_no_answer: false
+
+- id: q028
+  category: multi_doc
+  question: "How does the current Sharing API relate to the old share-links endpoint?"
+  expected_doc_ids: ["release-notes-v3-0", "api-endpoints-sharing"]
+  expected_answer_summary: "The legacy /v0/share-links endpoint is deprecated as of v3.0 in favor of the new /v1/files/{file_id}/share endpoints."
+  expects_no_answer: false
+
+- id: q029
+  category: multi_doc
+  question: "If a folder's sharing is restricted but I try to share one file inside it more broadly, does that work?"
+  expected_doc_ids: ["api-endpoints-sharing", "onboarding-getting-started"]
+  expected_answer_summary: "No — a file-level share cannot grant access broader than its parent folder allows; more restrictive settings override, not the other way around."
+  expects_no_answer: false
+
+- id: q030
+  category: multi_doc
+  question: "If an upload fails with a checksum mismatch and I retry with the same Idempotency-Key, could that create a conflict?"
+  expected_doc_ids: ["troubleshooting-upload-failures", "api-error-codes"]
+  expected_answer_summary: "Reusing an Idempotency-Key is meant to prevent duplicates on retry, but reusing it with a different request body (e.g. after fixing the checksum) causes a 409 conflict error."
+  expects_no_answer: false
+
+- id: q031
+  category: multi_doc
+  question: "If I'm on the Free plan and go over my storage quota, will I be charged, and can that charge be refunded?"
+  expected_doc_ids: ["faq-billing-general", "policy-refunds"]
+  expected_answer_summary: "Yes, overages are billed at $0.05/GB at the end of the cycle, and overage charges are not refundable since they reflect storage already consumed."
+  expects_no_answer: false
+
+- id: q032
+  category: multi_doc
+  question: "If my uploads keep timing out, what SDK setting should I check, and how does the SDK handle large files by default?"
+  expected_doc_ids: ["troubleshooting-upload-failures", "onboarding-sdk-quickstart"]
+  expected_answer_summary: "Check the chunk_size_mb SDK config (default 8MB); the SDK automatically splits files over 100MB into chunked uploads."
+  expects_no_answer: false
+
+- id: q033
+  category: ambiguous
+  question: "How do I fix an upload error?"
+  expected_doc_ids: ["troubleshooting-upload-failures", "api-error-codes"]
+  expected_answer_summary: "Depends on the specific error (413 payload too large, timeout, checksum mismatch, duplicate) — the troubleshooting guide and error code reference cover the different cases."
+  expects_no_answer: false
+
+- id: q034
+  category: ambiguous
+  question: "Why isn't my integration working?"
+  expected_doc_ids: ["troubleshooting-auth-errors", "troubleshooting-sync-issues", "troubleshooting-rate-limit-errors"]
+  expected_answer_summary: "Could be authentication errors, webhook delivery failures, or rate limiting — depends on the symptom, covered across several troubleshooting guides."
+  expects_no_answer: false
+
+- id: q035
+  category: ambiguous
+  question: "How do I manage who has access to my files?"
+  expected_doc_ids: ["api-endpoints-sharing", "faq-general-usage"]
+  expected_answer_summary: "Via share links, team-restricted sharing, or collaborator invites, with permissions inheriting from workspace/folder down to file level."
+  expects_no_answer: false
+
+- id: q036
+  category: ambiguous
+  question: "What happens when I remove someone from my team?"
+  expected_doc_ids: ["faq-account-management", "onboarding-api-key-setup"]
+  expected_answer_summary: "They immediately lose access to shared folders, and any API keys they generated are deactivated."
+  expects_no_answer: false
+
+- id: q037
+  category: ambiguous
+  question: "How do I get help with a billing problem?"
+  expected_doc_ids: ["faq-billing-general", "policy-refunds"]
+  expected_answer_summary: "Depends on the issue — invoice questions are covered in the billing FAQ, and refund-eligibility questions are covered in the refund policy."
+  expects_no_answer: false
+
+- id: q038
+  category: ambiguous
+  question: "My API request is failing — what should I do?"
+  expected_doc_ids: ["api-error-codes", "troubleshooting-auth-errors", "troubleshooting-rate-limit-errors"]
+  expected_answer_summary: "Check the error code returned against the error code reference, then consult the relevant troubleshooting guide (auth, rate limits, uploads) based on the specific code."
+  expects_no_answer: false
+
+- id: q039
+  category: ambiguous
+  question: "How do I secure my account and API access?"
+  expected_doc_ids: ["onboarding-api-key-setup", "api-authentication"]
+  expected_answer_summary: "Scope and rotate API keys carefully, and Business plans can additionally require HMAC request signing."
+  expects_no_answer: false
+
+- id: q040
+  category: ambiguous
+  question: "How does versioning work for the Nimbus API?"
+  expected_doc_ids: ["release-notes-v3-0", "release-notes-v3-1", "release-notes-v3-2"]
+  expected_answer_summary: "Changes roll out through numbered releases (v3.0, v3.1, v3.2) documented in release notes, sometimes deprecating older endpoints/formats."
+  expects_no_answer: false
+
+- id: q041
+  category: outdated_trap
+  question: "What is the API rate limit?"
+  expected_doc_ids: ["release-notes-v3-2", "troubleshooting-rate-limit-errors"]
+  expected_answer_summary: "300 requests per minute per API key, as of release v3.2 (an older FAQ page states 100/minute, which is outdated)."
+  expects_no_answer: false
+
+- id: q042
+  category: outdated_trap
+  question: "How many requests per minute can I make with a single API key?"
+  expected_doc_ids: ["release-notes-v3-2", "troubleshooting-rate-limit-errors"]
+  expected_answer_summary: "300 requests per minute, current as of v3.2."
+  expects_no_answer: false
+
+- id: q043
+  category: outdated_trap
+  question: "I read that Nimbus only allows 100 requests per minute per API key — is that still accurate?"
+  expected_doc_ids: ["release-notes-v3-2", "troubleshooting-rate-limit-errors"]
+  expected_answer_summary: "No, that figure is outdated — the limit was raised to 300 requests per minute in release v3.2."
+  expects_no_answer: false
+
+- id: q044
+  category: outdated_trap
+  question: "Is the API rate limit the same across all Nimbus plans?"
+  expected_doc_ids: ["release-notes-v3-2", "troubleshooting-rate-limit-errors"]
+  expected_answer_summary: "Yes, all plans share the same current limit of 300 requests per minute per key."
+  expects_no_answer: false
+
+- id: q045
+  category: outdated_trap
+  question: "What status code do I get if I exceed the rate limit, and what is the current limit?"
+  expected_doc_ids: ["api-error-codes", "release-notes-v3-2", "troubleshooting-rate-limit-errors"]
+  expected_answer_summary: "HTTP 429 (error code rate_limited); the current limit is 300 requests per minute."
+  expects_no_answer: false
+
+- id: q046
+  category: no_answer
+  question: "Does Nimbus support single sign-on (SSO) with Okta or SAML?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q047
+  category: no_answer
+  question: "Does Nimbus offer two-factor authentication (2FA) for user accounts?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q048
+  category: no_answer
+  question: "Does the Nimbus mobile app support push notifications?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q049
+  category: no_answer
+  question: "Does Nimbus provide a signed Data Processing Agreement (DPA) for GDPR compliance?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q050
+  category: no_answer
+  question: "Can I self-host or deploy Nimbus on-premise?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q051
+  category: no_answer
+  question: "What is Nimbus's uptime SLA guarantee?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q052
+  category: no_answer
+  question: "Is Nimbus SOC 2 or ISO 27001 certified?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q053
+  category: no_answer
+  question: "Can I export my files and their metadata as a CSV report?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q054
+  category: no_answer
+  question: "Does Nimbus support custom domains for shared links?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q055
+  category: no_answer
+  question: "Is there a native Slack or Zapier integration for Nimbus?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q056
+  category: no_answer
+  question: "Does Nimbus offer a GraphQL API in addition to the REST API?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q057
+  category: no_answer
+  question: "Can I restrict API access to specific IP addresses (IP allowlisting)?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
+
+- id: q058
+  category: no_answer
+  question: "Does the Nimbus web app support dark mode?"
+  expected_doc_ids: []
+  expected_answer_summary: "Not covered anywhere in the documentation."
+  expects_no_answer: true
